@@ -1,6 +1,6 @@
 // Service Worker: hält die App-Hülle offline verfügbar.
 // Inhalte (Supabase) werden nie gecacht, damit nichts vorab im Speicher landet.
-const CACHE = 'advent-v1';
+const CACHE = 'advent-v2';
 const SHELL = [
   './', 'index.html', 'edit.html', 'manifest.webmanifest',
   'css/style.css', 'css/edit.css',
