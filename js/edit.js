@@ -86,7 +86,7 @@ function showLogin(msg = '') {
       showList();
     },
   },
-    el('div', { class: 'login-seal' }, '✦'),
+    el('div', { class: 'login-seal' }, '24'),
     el('h1', {}, 'Editor'),
     el('p', { class: 'muted' }, 'Hier befüllst du die Türchen. Nur für dich.'),
     email, pw, btn, err);

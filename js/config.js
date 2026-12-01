@@ -7,7 +7,7 @@ export const CONFIG = {
   SUPABASE_KEY: '',        // "Publishable key" bzw. "anon public" key (darf öffentlich sein)
 
   TITLE: 'Unser Adventskalender',
-  SUBTITLE: 'Jeden Tag ein kleines Stück Weihnachten',
+  SUBTITLE: 'Jeden Tag ein Türchen, nur für dich',
 
   TIMEZONE: 'Europe/Berlin',
   BUCKET: 'advent',

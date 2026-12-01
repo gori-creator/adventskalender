@@ -159,7 +159,7 @@ function doorEl(day, kind, order) {
   },
     el('span', { class: 'ring' }),
     el('span', { class: 'sill' }),
-    el('div', { class: 'door-inside' }, el('div', { class: 'thumb' }), el('span', { class: 'inside-star' }, '✦'), el('div', { class: 'muntins' }), el('div', { class: 'glow' })),
+    el('div', { class: 'door-inside' }, el('div', { class: 'thumb' }), el('span', { class: 'inside-star' }), el('div', { class: 'muntins' }), el('div', { class: 'glow' })),
     leaf('left'), leaf('right'),
     el('span', { class: 'seal-badge' }, String(day)),
     day === today && !opened ? el('span', { class: 'tag' }, 'Heute') : null,
@@ -217,7 +217,7 @@ function renderStatus() {
   } else if (t < 24) {
     html = `<div class="status-label"><b>Türchen ${t + 1}</b>öffnet in</div><div class="status-clock" data-clock></div>`;
   } else {
-    html = `<div class="status-today"><span class="pulse"></span><div class="status-label"><b>Frohe Weihnachten! 🎄</b>Alle Türchen sind offen</div></div>`;
+    html = `<div class="status-today"><span class="pulse"></span><div class="status-label"><b>Frohe Weihnachten!</b>Alle Türchen sind offen</div></div>`;
   }
   if (statusEl.dataset.html !== html) { statusEl.innerHTML = html; statusEl.dataset.html = html; }
   const clock = statusEl.querySelector('[data-clock]');
@@ -244,7 +244,7 @@ async function checkDayChange(fromResume) {
   const fresh = t > state.today;
   state.today = t;
   await loadData();
-  if (fresh && t >= 1 && t <= 24) toast(`Türchen ${t} ist jetzt offen ✨`);
+  if (fresh && t >= 1 && t <= 24) toast(`Türchen ${t} ist jetzt offen`);
 }
 
 /* ───────────── Interaktion ───────────── */
@@ -257,8 +257,8 @@ function onDoorClick(day, btn) {
     if (navigator.vibrate) navigator.vibrate(30);
     const diff = day - state.today;
     toast(diff === 1 && state.today > 0
-      ? `Türchen ${day} öffnet um Mitternacht – noch ${formatCountdown(msUntilMidnight())} 🔒`
-      : `Geduld! Türchen ${day} öffnet am ${day}. Dezember 🔒`);
+      ? `Türchen ${day} öffnet um Mitternacht – noch ${formatCountdown(msUntilMidnight())}`
+      : `Geduld! Türchen ${day} öffnet am ${day}. Dezember`);
     return;
   }
   if (isOpened(day)) {
@@ -375,7 +375,7 @@ async function openSheet(day, originEl, contentPromise) {
     modal.classList.add('show');
   } catch (err) {
     console.error(err);
-    body.replaceChildren(el('p', { class: 'error-note' }, 'Das hat nicht geklappt. Hast du Internet? 🥲'));
+    body.replaceChildren(el('p', { class: 'error-note' }, 'Das hat nicht geklappt. Hast du Internet?'));
   }
 }
 

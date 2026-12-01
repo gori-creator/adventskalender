@@ -94,13 +94,13 @@ export function el(tag, attrs = {}, ...children) {
 export function renderBlocks(blocks) {
   const wrap = el('div', { class: 'blocks' });
   if (!blocks.length) {
-    wrap.append(el('p', { class: 'block-text empty-note' }, 'Hier ist noch nichts drin … 🤫'));
+    wrap.append(el('p', { class: 'block-text empty-note' }, 'Hier ist noch nichts drin.'));
     return wrap;
   }
   blocks.forEach((b, i) => {
     let node;
     if (b.type === 'text') {
-      node = el('div', { class: 'block block-text' + (i === 0 && String(b.text || '').length > 140 ? ' dropcap' : '') });
+      node = el('div', { class: 'block block-text' + (i === 0 && false ? '' : '') });
       String(b.text || '').split(/\n{2,}/).forEach(par => {
         const p = el('p');
         par.split('\n').forEach((line, j) => { if (j) p.append(el('br')); p.append(line); });
@@ -208,7 +208,7 @@ export const DEMO_DOORS = Array.from({ length: 24 }, (_, i) => {
     opened_at: null,
     blocks: [
       { type: 'text', text: day === 1
-        ? 'Willkommen zu deinem Adventskalender! ✨\n\nJeden Tag um Mitternacht öffnet sich ein neues Türchen – mit Bildern, Videos, Sprachnachrichten und kleinen Überraschungen.\n\nViel Spaß beim Entdecken.'
+        ? 'Willkommen zu deinem Adventskalender!\n\nJeden Tag um Mitternacht öffnet sich ein neues Türchen – mit Bildern, Videos, Sprachnachrichten und kleinen Überraschungen.\n\nViel Spaß beim Entdecken.'
         : `Das ist Türchen ${day}. Hier steht später etwas ganz Besonderes.` },
       { type: 'image', url: demoImage(200 + day * 7, `Tag ${day}`), caption: 'Ein Platzhalter-Bild' },
       ...(day % 2 ? [{ type: 'audio', url: 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=', caption: 'Sprachnachricht' }] : []),
