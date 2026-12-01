@@ -1,6 +1,6 @@
 // Service Worker: hält die App-Hülle offline verfügbar.
 // Inhalte (Supabase) werden nie gecacht, damit nichts vorab im Speicher landet.
-const CACHE = 'advent-v3';
+const CACHE = 'advent-v4';
 const SHELL = [
   './', 'index.html', 'edit.html', 'manifest.webmanifest',
   'css/style.css', 'css/edit.css', 'css/fonts.css',
@@ -24,7 +24,7 @@ self.addEventListener('fetch', e => {
   const url = new URL(e.request.url);
   if (e.request.method !== 'GET' || url.origin !== location.origin) return;
   e.respondWith(
-    fetch(e.request)
+    fetch(e.request, { cache: 'no-cache' })
       .then(res => {
         if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); }
         return res;

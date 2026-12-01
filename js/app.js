@@ -168,6 +168,7 @@ function doorEl(day, kind, order) {
 }
 
 function render() {
+  if (calendarEl.children.length) { updateDoors(); renderStatus(); return; }
   calendarEl.replaceChildren(...HOUSES.map((h, c) =>
     el('div', { class: `house h-${h.id}` },
       el('div', { class: 'gable-wrap', html: ROOFS[h.roof] }),
@@ -175,6 +176,25 @@ function render() {
         el('div', { class: `floor${r === GRID.length - 1 ? ' street' : ''}` },
           doorEl(row[c], r === GRID.length - 1 ? 'arch' : 'win', r * 4 + c)))))));
   renderStatus();
+}
+
+/** Zustände der vorhandenen Türchen aktualisieren, ohne die Fassade neu aufzubauen (kein Flackern). */
+function updateDoors() {
+  const today = state.today;
+  calendarEl.querySelectorAll('.door').forEach(btn => {
+    const day = +btn.dataset.day;
+    const available = day <= today;
+    const opened = available && isOpened(day);
+    const isToday = day === today && !opened;
+    btn.classList.toggle('available', available);
+    btn.classList.toggle('locked', !available);
+    btn.classList.toggle('opened', opened);
+    btn.classList.toggle('today', isToday);
+    btn.setAttribute('aria-label', `Türchen ${day}${available ? '' : ' (noch verschlossen)'}`);
+    const tag = btn.querySelector('.tag');
+    if (isToday && !tag) btn.append(el('span', { class: 'tag' }, 'Heute'));
+    else if (!isToday && tag) tag.remove();
+  });
 }
 
 /** Bilder in geöffneten Türen als Vorschau im Fenster zeigen. */
@@ -342,7 +362,8 @@ function burst(btn) {
 
 modal.querySelector('.modal-backdrop').addEventListener('click', requestClose);
 $('#close').addEventListener('click', requestClose);
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && !modal.hidden) requestClose(); });
+$('#sheet-done').addEventListener('click', requestClose);
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !modal.hidden && !document.querySelector('.lightbox')) requestClose(); });
 window.addEventListener('popstate', () => { if (!modal.hidden) closeSheet(); });
 
 function requestClose() {
@@ -388,6 +409,7 @@ function closeSheet() {
   const anim = flip(originEl, true);
   const done = () => {
     modal.hidden = true;
+    sheet.getAnimations().forEach(a => a.cancel());
     document.body.style.overflow = '';
     $('#sheet-body').replaceChildren();
   };
@@ -396,6 +418,7 @@ function closeSheet() {
 
 /** Lässt den Brief aus dem Fenster heraus wachsen (bzw. wieder hinein). */
 function flip(originEl, reverse) {
+  sheet.getAnimations().forEach(a => a.cancel());
   if (!originEl || reduceMotion) return null;
   const o = originEl.getBoundingClientRect();
   sheet.style.transform = 'none';

@@ -170,8 +170,21 @@ export function audioPlayer(url, caption) {
 }
 
 function openLightbox(src) {
-  const lb = el('div', { class: 'lightbox', onclick: () => { lb.classList.add('out'); setTimeout(() => lb.remove(), 250); } },
-    el('img', { src, alt: '' }));
+  if (document.querySelector('.lightbox')) return;
+  const close = () => {
+    document.removeEventListener('keydown', onKey);
+    lb.classList.add('out');
+    setTimeout(() => lb.remove(), 250);
+  };
+  const onKey = e => { if (e.key === 'Escape') close(); };
+  const lb = el('div', { class: 'lightbox', onclick: close },
+    el('img', { src, alt: '' }),
+    el('button', {
+      class: 'lb-close', type: 'button', 'aria-label': 'Bild schließen',
+      onclick: e => { e.stopPropagation(); close(); },
+      html: '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+    }));
+  document.addEventListener('keydown', onKey);
   document.body.append(lb);
 }
 

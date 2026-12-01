@@ -438,11 +438,17 @@ b, strong { font-weight: 400; }
   font-size: clamp(32px, 9vw, 42px); line-height: .95; letter-spacing: .01em; color: var(--ink); text-wrap: balance;
 }
 .close {
-  flex: none; align-self: flex-start; width: 40px; height: 40px; border-radius: 50%;
+  flex: none; align-self: flex-start; width: 46px; height: 46px; border-radius: 50%;
   border: 0; cursor: pointer; display: grid; place-items: center; background: #2a1d1712; transition: background .2s, transform .2s;
 }
 .close:hover { background: #2a1d1720; }
 .close:active { transform: scale(.9); }
+.sheet-done {
+  display: block; width: 100%; margin-top: 26px; padding: 12px 18px 9px; border: 0; border-radius: 12px; cursor: pointer;
+  font-family: var(--serif); font-size: 26px; letter-spacing: .02em; color: #fff4e0; background: #b9333f; box-shadow: 0 4px 0 #7d1f2b;
+  transition: transform .1s, box-shadow .1s;
+}
+.sheet-done:active { transform: translateY(3px); box-shadow: 0 1px 0 #7d1f2b; }
 .close svg { width: 20px; height: 20px; stroke: var(--ink); stroke-width: 2.2; stroke-linecap: round; fill: none; }
 
 .sheet-body .blocks > * { opacity: 0; transform: translateY(14px); }
@@ -493,6 +499,12 @@ figcaption { margin-top: 10px; font-size: 20px; color: var(--ink-soft); text-ali
 
 .lightbox { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: 16px; background: #000e; cursor: zoom-out; animation: fade-in .25s; }
 .lightbox img { max-width: 100%; max-height: 100%; border-radius: 8px; animation: zoom-in .35s var(--ease-out); }
+.lb-close {
+  position: absolute; top: max(14px, env(safe-area-inset-top)); right: 14px;
+  width: 52px; height: 52px; border-radius: 50%; border: 0; cursor: pointer;
+  display: grid; place-items: center; background: #fbf6ec; box-shadow: 0 4px 16px #0008;
+}
+.lb-close svg { width: 24px; height: 24px; stroke: var(--ink); stroke-width: 2.4; stroke-linecap: round; fill: none; }
 .lightbox.out { opacity: 0; transition: opacity .25s; }
 @keyframes fade-in { from { opacity: 0; } }
 @keyframes zoom-in { from { transform: scale(.92); opacity: 0; } }
