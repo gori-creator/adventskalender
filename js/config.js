@@ -4,7 +4,7 @@
 // ─────────────────────────────────────────────────────────────
 export const CONFIG = {
   SUPABASE_URL: '',        // z. B. 'https://abcdefgh.supabase.co'
-  SUPABASE_KEY: '',        // "Publishable key" bzw. "anon public" key (darf öffentlich sein)
+  SUPABASE_KEY: 'sb_publishable_bwhJngpptRhvYbL6b3kkOA_qMhv71y2',        // "Publishable key" bzw. "anon public" key (darf öffentlich sein)
 
   TITLE: 'Unser Adventskalender',
   SUBTITLE: 'Jeden Tag ein Türchen, nur für dich',
