@@ -35,6 +35,14 @@ language sql stable security definer set search_path = public as $$
   select exists (select 1 from public.admins where user_id = auth.uid());
 $$;
 
+-- Zugriff über die API freigeben (neue Supabase-Projekte tun das nicht mehr automatisch).
+-- Was jemand wirklich sehen darf, regeln darunter die Row-Level-Security-Regeln.
+grant usage on schema public to anon, authenticated;
+grant select on public.doors to anon, authenticated;
+grant insert, update, delete on public.doors to authenticated;
+grant execute on function public.advent_today() to anon, authenticated;
+grant execute on function public.is_admin() to anon, authenticated;
+
 alter table public.doors  enable row level security;
 alter table public.admins enable row level security;  -- keine Policies = über die API unsichtbar
 
