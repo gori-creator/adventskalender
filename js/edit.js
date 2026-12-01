@@ -26,6 +26,7 @@ const ICON = {
 };
 const icon = (name, cls = 'ico') => el('span', { class: cls, html: `<svg viewBox="0 0 24 24">${ICON[name]}</svg>` });
 const TYPE_LABEL = { text: 'Text', image: 'Bild', video: 'Video', audio: 'Audio' };
+const STORY_MARKER = 'Es war einmal ein Haus in einer großen Stadt';
 
 const uid = () => (crypto.randomUUID?.() || Math.random().toString(36).slice(2) + Date.now().toString(36)).replace(/-/g, '').slice(0, 16);
 
@@ -128,8 +129,42 @@ function showList() {
       el('span', {}, next === 1 && today === 0 ? 'Der Kalender startet am 1. Dezember' : ['Öffnet in ', el('span', { 'data-clock': '' }, formatCountdown(msUntilMidnight()))])),
     el('span', { class: 'nb-go' }, nextFilled ? 'Ansehen' : 'Befüllen')) : null;
 
+  const storyThere = !!doors.get(1)?.blocks?.some(b => b.type === 'text' && b.text?.startsWith(STORY_MARKER));
+  const storyNote = storyThere ? null : el('div', { class: 'note story-note' },
+    el('span', {}, el('b', {}, 'Nussknacker und Mäusekönig: '), '24 Kapitel zum Vorlesen, je etwa 5 bis 6 Minuten. Ein Kapitel pro Türchen.'),
+    el('button', { class: 'btn primary', type: 'button', onclick: importStory }, 'Geschichte einfügen'));
+
   const grid = el('div', { class: 'day-grid' }, ...Array.from({ length: 24 }, (_, i) => dayCard(i + 1, today)));
-  app.replaceChildren(...[header, demo, banner, grid].filter(Boolean));
+  app.replaceChildren(...[header, demo, banner, storyNote, grid].filter(Boolean));
+}
+
+async function importStory() {
+  let story;
+  try {
+    const res = await fetch('story/nussknacker.json', { cache: 'no-store' });
+    if (!res.ok) throw new Error(res.status);
+    story = await res.json();
+  } catch (err) {
+    return toast('Die Geschichte konnte nicht geladen werden.');
+  }
+  if (!confirm(`${story.length} Kapitel einfügen?\n\nJedes Kapitel kommt als Text an den Anfang des Türchens. Vorhandene Inhalte bleiben erhalten, bestehende Überschriften auch.`)) return;
+  const now = new Date().toISOString();
+  const rows = [];
+  for (const ch of story) {
+    const d = doors.get(ch.day);
+    const blocks = structuredClone(d?.blocks || []);
+    if (blocks.some(b => b.type === 'text' && b.text === ch.text)) continue;
+    blocks.unshift({ type: 'text', text: ch.text });
+    rows.push({ day: ch.day, title: d?.title || ch.title, blocks, updated_at: now });
+  }
+  if (!rows.length) return toast('Alle Kapitel sind schon drin.');
+  if (!IS_DEMO) {
+    const { error } = await sb.from('doors').upsert(rows);
+    if (error) return toast('Einfügen fehlgeschlagen: ' + error.message);
+  }
+  rows.forEach(r => doors.set(r.day, { ...(doors.get(r.day) || {}), ...r }));
+  toast(`${rows.length} Kapitel eingefügt`);
+  showList();
 }
 
 function hasContent(d) {

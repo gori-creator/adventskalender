@@ -42,3 +42,9 @@ und der Editor unter `…/edit.html`.
   zählt das nicht als „von ihr geöffnet“. Falls doch mal was falsch markiert ist: im Editor auf „zurücksetzen“ tippen.
 - **Demo:** Solange `js/config.js` leer ist, läuft alles im Demo-Modus. Mit `?today=7` an der URL lässt sich ein Tag simulieren.
 - **Lokal starten:** `python3 -m http.server` im Ordner, dann http://localhost:8000
+
+## Geschichte „Nussknacker und Mäusekönig“
+Im Ordner `story/` liegt eine Vorlesefassung nach E. T. A. Hoffmann in 24 Kapiteln
+(`nussknacker.md` zum Lesen, `nussknacker.json` für den Import). Im Editor gibt es dafür den Knopf
+**„Geschichte einfügen“**: Er legt jedes Kapitel als Text-Block an den Anfang des jeweiligen Türchens.
+Bereits vorhandene Inhalte und Überschriften bleiben erhalten.
